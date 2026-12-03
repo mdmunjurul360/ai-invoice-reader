@@ -1,5 +1,5 @@
 // All backend calls live here so components stay clean.
-// Change API_BASE if the backend runs on another host/port.
+// The production backend URL comes from the VITE_API_URL environment variable.
 export const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 async function request(path, options = {}) {
