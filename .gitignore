@@ -1,0 +1,26 @@
+# Python
+.env
+venv/
+backend/venv/
+__pycache__/
+*.pyc
+backend/.env
+backend/docintel.db
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Node
+node_modules/
+dist/
+frontend/node_modules/
+frontend/dist/
+uploads/
+*.db
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Test cache
+.pytest_cache/

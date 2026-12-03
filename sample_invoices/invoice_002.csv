@@ -1,0 +1,3 @@
+invoice_no,date,supplier,customer,subtotal,tax,total,currency,item,qty,unit_price,amount
+INV-2026-002,2026-11-20,TechMart Bangladesh,Cottage Home Care BD,11000,550,11550,BDT,USB Cable,20,250,5000
+INV-2026-002,2026-11-20,TechMart Bangladesh,Cottage Home Care BD,11000,550,11550,BDT,Mouse,10,600,6000
