@@ -6,7 +6,7 @@ any flag means the document needs manual review (status = needs_review).
 
 Checks
 ------
-1. Required fields present: invoice_number, date, supplier, total.
+1. Required fields present: invoice_number, date, supplier, customer, total.
 2. Numeric sanity: amounts must be >= 0; quantity must be > 0.
 3. Line arithmetic: quantity * unit_price should equal amount (per line).
 4. Sum of line amounts should equal subtotal.
@@ -17,7 +17,7 @@ Money comparisons use a small tolerance (1.0) to absorb rounding.
 """
 
 TOLERANCE = 1.0
-REQUIRED_FIELDS = ("invoice_number", "date", "supplier", "total")
+REQUIRED_FIELDS = ("invoice_number", "date", "supplier", "customer", "total")
 
 
 def _close(a: float, b: float) -> bool:
