@@ -35,7 +35,10 @@ Upload ──► Text extraction ──► Invoice extraction ──► Validati
   the document to `needs_review` with human-readable flags. Numbers are never
   silently changed.
 - **Storage & search** — SQLite tables for documents, extractions, line items
-  and an audit trail of manual corrections. Keyword search (SQL `LIKE`) plus
+  and an audit trail of manual corrections. SQLite was chosen over
+  PostgreSQL/MongoDB for zero-setup assessment scale (the schema maps 1:1 to
+  PostgreSQL); the full reasoning, including the Railway redeploy trade-off,
+  is in `architecture.md` ("Design decisions"). Keyword search (SQL `LIKE`) plus
   **semantic search** using TF-IDF vectors + cosine similarity (see the honest
   note in `architecture.md`).
 - **Frontend** — React (Vite): multi-file upload with live status, document
@@ -118,13 +121,13 @@ See `sample_invoices/README_ground_truth.md`.
 
 ```bash
 cd backend
-./venv/bin/python -m pytest tests/ -v   # 7 tests, all sample invoices
+./venv/bin/python -m pytest tests/ -v   # 8 tests, all sample invoices
 ./venv/bin/python evaluate.py           # writes ../evaluation_report.md
 ```
 
-Evaluation on the 4 synthetic sample invoices (one with deliberate arithmetic
-errors): **100% field accuracy (32/32), 100% line-item accuracy (10/10),
-3 done / 1 needs_review (the mismatch file, as expected) / 0 failed.**
+Evaluation on the 5 synthetic sample invoices (one with deliberate arithmetic
+errors): **100% field accuracy (40/40), 100% line-item accuracy (12/12),
+4 done / 1 needs_review (the mismatch file, as expected) / 0 failed.**
 Full numbers: `evaluation_report.md`.
 
 ## AI prompts used + AI-use disclosure
