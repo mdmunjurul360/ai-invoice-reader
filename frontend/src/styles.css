@@ -20,7 +20,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.layout { max-width: 960px; margin: 0 auto; padding: 28px 16px 64px; }
+.layout { max-width: none; margin: 0 auto; padding: 28px 32px 64px; }
 
 /* Gradient header band — same product title, same primary blue. */
 header {
