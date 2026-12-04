@@ -67,6 +67,16 @@ GROUND_TRUTH = {
         ],
         "expect_flags": True,
     },
+    "invoice_005.xls": {
+        "invoice_number": "INV-2026-005", "date": "2026-12-01",
+        "supplier": "Delta Traders", "customer": "Cottage Home Care BD",
+        "subtotal": 7200.0, "tax": 360.0, "total": 7560.0, "currency": "BDT",
+        "line_items": [
+            {"description": "Notebook A5", "quantity": 12.0, "unit_price": 200.0, "amount": 2400.0},
+            {"description": "Pen Pack", "quantity": 24.0, "unit_price": 200.0, "amount": 4800.0},
+        ],
+        "expect_flags": False,
+    },
 }
 
 FIELDS = ["invoice_number", "date", "supplier", "customer", "subtotal", "tax", "total", "currency"]
@@ -136,7 +146,7 @@ def main() -> None:
     lines = [
         "# Evaluation Report — AI-Powered Document Intelligence System",
         "",
-        "Dataset: 4 synthetic sample invoices reconstructed from ground-truth "
+        "Dataset: 5 synthetic sample invoices reconstructed from ground-truth "
         "expectations embedded in the project tests. These are demonstration "
         "fixtures, not original assessment documents. See "
         "`sample_invoices/README_ground_truth.md`. One file "
