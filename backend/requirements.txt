@@ -4,6 +4,7 @@ python-multipart
 pdfplumber
 pandas
 openpyxl
+xlrd  # required by pandas to read old .xls (BIFF) files; without it .xls uploads fail
 pytesseract
 Pillow
 python-dotenv
