@@ -94,13 +94,13 @@ export default function App() {
     <div className="layout">
       <header>
         <h1>AI-Powered Document Intelligence</h1>
-        <p>Upload invoices (PDF, image, Excel, CSV) — the system extracts, validates and stores them.</p>
+        <p>Upload invoices — the system extracts, validates and stores them. Supported formats: PDF, JPG, PNG, TIFF, XLSX, XLS, CSV.</p>
       </header>
 
       {error && <div className="error">{error}</div>}
 
       <section className="card">
-        <h2>Upload documents</h2>
+        <h2>Upload Invoice (PDF, JPG, PNG, TIFF, XLSX, XLS, CSV)</h2>
         <input
           ref={fileInput}
           type="file"
