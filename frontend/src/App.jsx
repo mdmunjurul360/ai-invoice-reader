@@ -38,7 +38,7 @@ export default function App() {
     try {
       setDocuments(await listDocuments());
     } catch (e) {
-      setError(`Could not reach the backend. Is it running on port 8000? (${e.message})`);
+      setError(`Could not reach the backend. Check the backend URL (VITE_API_URL) and that the backend is running. (${e.message})`);
     }
   }, []);
 
