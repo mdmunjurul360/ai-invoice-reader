@@ -40,6 +40,12 @@ GROUND_TRUTH = {
         "subtotal": 5000.0, "tax": 250.0, "total": 6000.0, "currency": "BDT",
         "items": 2, "expect_flags": True,  # deliberate arithmetic mismatch
     },
+    "invoice_005.xls": {
+        "invoice_number": "INV-2026-005", "date": "2026-12-01",
+        "supplier": "Delta Traders", "customer": "Cottage Home Care BD",
+        "subtotal": 7200.0, "tax": 360.0, "total": 7560.0, "currency": "BDT",
+        "items": 2, "expect_flags": False,  # old .xls (BIFF) format, needs xlrd
+    },
 }
 
 _uploaded_ids: dict[str, int] = {}
@@ -122,3 +128,15 @@ def test_unsupported_file_type_is_rejected():
     resp = client.post("/upload", files={"files": ("notes.txt", b"hello", "text/plain")})
     assert resp.status_code == 200
     assert "error" in resp.json()["documents"][0]
+
+
+def test_corrupted_file_is_marked_failed_with_error():
+    resp = client.post(
+        "/upload",
+        files={"files": ("broken.pdf", b"this is not a pdf at all", "application/pdf")},
+    )
+    assert resp.status_code == 200
+    doc_id = resp.json()["documents"][0]["id"]
+    data = _wait_done(doc_id)
+    assert data["document"]["status"] == "failed", data["document"]
+    assert data["document"]["error"], "failed document must store the error message"
