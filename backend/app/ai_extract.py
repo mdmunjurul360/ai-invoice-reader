@@ -58,6 +58,8 @@ return ONLY a JSON object with exactly these keys:
                  "unit_price": number|null, "amount": number|null}]}
 Rules: use null for anything not present in the text. Never guess or invent values.
 Numbers must be plain numbers without currency symbols or commas.
+For "customer", include both the person's name and the organisation when both
+appear in the BILL TO block, joined with ", " (e.g. "Munjurul Islam, Care Guide BD").
 
 DOCUMENT TEXT:
 ---
@@ -515,6 +517,17 @@ def _extract_with_regex(text: str) -> dict:
 
 
 # -------------------------------------------------------------- public API
+def _prefer_fuller_customer(llm_customer: str | None, regex_customer: str | None) -> str | None:
+    """If the regex customer strictly extends the LLM one (same start, plus an
+    organisation the LLM dropped, e.g. "Munjurul Islam" -> "Munjurul Islam,
+    Care Guide BD"), prefer the fuller regex value. Otherwise keep the LLM's."""
+    if not llm_customer or not regex_customer:
+        return llm_customer
+    if len(regex_customer) > len(llm_customer) and regex_customer.startswith(llm_customer):
+        return regex_customer
+    return llm_customer
+
+
 def extract_invoice(text: str, rows: list[dict] | None = None) -> tuple[dict, str]:
     """Returns (invoice_dict, method_name)."""
     if rows:
@@ -524,6 +537,9 @@ def extract_invoice(text: str, rows: list[dict] | None = None) -> tuple[dict, st
 
     llm_result = _extract_with_llm(text)
     if llm_result is not None:
+        llm_result["customer"] = _prefer_fuller_customer(
+            llm_result.get("customer"), _extract_customer(text)
+        )
         return llm_result, "llm"
 
     return _extract_with_regex(text), "regex"
